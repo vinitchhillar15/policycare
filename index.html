@@ -8,7 +8,7 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f6fb;--card:#fff;--tx:#14213d;--mut:#6b7691;--bd:#e3e8f2;--pri:#4f46e5;--pri2:#7c3aed;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--wa:#25d366}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1226;--card:#161d38;--tx:#eef1fb;--mut:#9aa6c7;--bd:#262f52}}
+:root[data-theme="dark"]{--bg:#0d1226;--card:#161d38;--tx:#eef1fb;--mut:#9aa6c7;--bd:#262f52}
 :root[data-theme="dark"]{--bg:#0d1226;--card:#161d38;--tx:#eef1fb;--mut:#9aa6c7;--bd:#262f52}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -183,7 +183,7 @@ details.faq summary{cursor:pointer;font-weight:700}details.faq p{margin:10px 0 0
 
 /* ===== Zoho-style colour theme (own palette, not Zoho's) ===== */
 :root{--pri:#2563eb;--pri2:#1d4ed8;--side:#0f2747}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#60a5fa;--pri2:#2563eb}}
+:root[data-theme="dark"]{--pri:#60a5fa;--pri2:#2563eb}
 header{background:var(--side);border-bottom:0}
 header .logo{color:#fff}
 header .btn.ghost{color:#fff;border-color:#33507a;background:transparent}
@@ -202,7 +202,7 @@ header .menu button{color:var(--tx)}
 
 /* ===== Modern professional theme ===== */
 :root{--pri:#0f766e;--pri2:#0d9488;--side:#111827;--bg:#f5f6f8;--card:#ffffff;--tx:#111827;--mut:#6b7280;--bd:#e5e7eb}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#2dd4bf;--pri2:#14b8a6;--side:#0b1220;--bg:#0f1420;--card:#171e2e;--tx:#f3f4f6;--mut:#9ca3af;--bd:#262f3f}}
+:root[data-theme="dark"]{--pri:#2dd4bf;--pri2:#14b8a6;--side:#0b1220;--bg:#0f1420;--card:#171e2e;--tx:#f3f4f6;--mut:#9ca3af;--bd:#262f3f}
 body{background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3{letter-spacing:-.02em}
 .btn{background:var(--pri);box-shadow:0 1px 2px rgba(16,24,40,.12)}
@@ -248,18 +248,15 @@ header #hadd:hover{background:var(--pri2)}
   .sec2 h3{font-size:15px}
 }
 
-.pgrid{display:grid;grid-template-columns:1fr;gap:18px}
-.pprev canvas{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(16,24,40,.18);display:block}
-@media(min-width:900px){.pgrid{grid-template-columns:420px minmax(0,1fr)}}
 
 /* ===== Light professional theme (own palette) ===== */
 :root{--pri:#2563eb;--pri2:#1d4ed8;--side:#ffffff;--bg:#f4f6fa;--card:#ffffff;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#60a5fa;--pri2:#3b82f6;--side:#111827;--bg:#0f1420;--card:#171e2e;--tx:#f1f5f9;--mut:#94a3b8;--bd:#263045}}
+:root[data-theme="dark"]{--pri:#60a5fa;--pri2:#3b82f6;--side:#111827;--bg:#0f1420;--card:#171e2e;--tx:#f1f5f9;--mut:#94a3b8;--bd:#263045}
 header{background:#ffffff;border-bottom:1px solid var(--bd);box-shadow:0 1px 3px rgba(15,23,42,.06)}
 header .logo{color:var(--tx)}
 header .btn.ghost{color:var(--tx);border-color:var(--bd);background:var(--card)}
 header #hadd{background:var(--pri);color:#fff}
-@media(prefers-color-scheme:dark){header{background:#111827;border-bottom-color:#263045}}
+
 .btn{background:var(--pri)}
 .btn:hover{background:var(--pri2)}
 .btn.wa{background:#16a34a}.btn.call{background:#475569}.btn.pdf{background:#7c3aed}
@@ -273,34 +270,151 @@ header #hadd{background:var(--pri);color:#fff}
 }
 
 /* ===== Midnight Violet dark theme (default) ===== */
-:root,:root:not([data-theme="light"]){--pri:#8b5cf6;--pri2:#6d28d9;--side:#0b1020;--bg:#0b1020;--card:#141b2d;--tx:#e6ebf5;--mut:#8b96ad;--bd:#222d46;color-scheme:dark}
-:root[data-theme="light"]{--pri:#7c3aed;--pri2:#6d28d9;--side:#ffffff;--bg:#f5f6fb;--card:#ffffff;--tx:#1e1b4b;--mut:#6b7280;--bd:#e4e7f0;color-scheme:light}
-:root:not([data-theme="light"]) body{background:var(--bg)!important}
-:root:not([data-theme="light"]) header{background:#0b1020;border-bottom:1px solid #222d46;box-shadow:none}
-:root:not([data-theme="light"]) header .btn.ghost{color:var(--tx);border-color:#2a3754;background:#141b2d}
-:root:not([data-theme="light"]) .tabs{background:#0f1628}
-:root:not([data-theme="light"]) .tabs button.on{background:#1e1635;color:#c4b5fd;box-shadow:none}
-:root:not([data-theme="light"]) .dt th{background:#101828;color:#8b96ad}
-:root:not([data-theme="light"]) .dt tr:hover td{background:#18213a}
-:root:not([data-theme="light"]) .t-ok{background:rgba(34,197,94,.14);color:#4ade80}
-:root:not([data-theme="light"]) .t-warn{background:rgba(245,158,11,.14);color:#fbbf24}
-:root:not([data-theme="light"]) .t-bad{background:rgba(244,63,94,.14);color:#fb7185}
-:root:not([data-theme="light"]) .t-new{background:rgba(139,92,246,.18);color:#c4b5fd}
-:root:not([data-theme="light"]) .btn.wa{background:#16a34a}
-:root:not([data-theme="light"]) .btn.call{background:#334155}
-:root:not([data-theme="light"]) .btn.pdf{background:#7c3aed}
-:root:not([data-theme="light"]) .btn.ghost{background:#141b2d;border-color:#2a3754}
-:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select{background:#0f1628;border-color:#2a3754;color:var(--tx)}
-:root:not([data-theme="light"]) .menu{background:#141b2d;border-color:#2a3754}
+:root[data-theme="dark"]{--pri:#8b5cf6;--pri2:#6d28d9;--side:#0b1020;--bg:#0b1020;--card:#141b2d;--tx:#e6ebf5;--mut:#8b96ad;--bd:#222d46;color-scheme:dark}
+:root,:root[data-theme="light"]{--pri:#7c3aed;--pri2:#6d28d9;--side:#ffffff;--bg:#f5f6fb;--card:#ffffff;--tx:#1e1b4b;--mut:#6b7280;--bd:#e4e7f0;color-scheme:light}
+:root[data-theme="dark"] body{background:var(--bg)!important}
+:root[data-theme="dark"] header{background:#0b1020;border-bottom:1px solid #222d46;box-shadow:none}
+:root[data-theme="dark"] header .btn.ghost{color:var(--tx);border-color:#2a3754;background:#141b2d}
+:root[data-theme="dark"] .tabs{background:#0f1628}
+:root[data-theme="dark"] .tabs button.on{background:#1e1635;color:#c4b5fd;box-shadow:none}
+:root[data-theme="dark"] .dt th{background:#101828;color:#8b96ad}
+:root[data-theme="dark"] .dt tr:hover td{background:#18213a}
+:root[data-theme="dark"] .t-ok{background:rgba(34,197,94,.14);color:#4ade80}
+:root[data-theme="dark"] .t-warn{background:rgba(245,158,11,.14);color:#fbbf24}
+:root[data-theme="dark"] .t-bad{background:rgba(244,63,94,.14);color:#fb7185}
+:root[data-theme="dark"] .t-new{background:rgba(139,92,246,.18);color:#c4b5fd}
+:root[data-theme="dark"] .btn.wa{background:#16a34a}
+:root[data-theme="dark"] .btn.call{background:#334155}
+:root[data-theme="dark"] .btn.pdf{background:#7c3aed}
+:root[data-theme="dark"] .btn.ghost{background:#141b2d;border-color:#2a3754}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#0f1628;border-color:#2a3754;color:var(--tx)}
+:root[data-theme="dark"] .menu{background:#141b2d;border-color:#2a3754}
 @media(min-width:900px){
- :root:not([data-theme="light"]) main>.tabs{background:#0b1020;border-color:#222d46}
- :root:not([data-theme="light"]) main>.tabs button{color:#8b96ad}
- :root:not([data-theme="light"]) main>.tabs button:hover{background:#18213a;color:var(--tx)}
- :root:not([data-theme="light"]) main>.tabs button.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}
- :root:not([data-theme="light"]) main .stats .st:nth-child(2){border-left-color:#f59e0b}
- :root:not([data-theme="light"]) main .stats .st:nth-child(3){border-left-color:#22c55e}
- :root:not([data-theme="light"]) main .stats .st:nth-child(4){border-left-color:#38bdf8}
+ :root[data-theme="dark"] main>.tabs{background:#0b1020;border-color:#222d46}
+ :root[data-theme="dark"] main>.tabs button{color:#8b96ad}
+ :root[data-theme="dark"] main>.tabs button:hover{background:#18213a;color:var(--tx)}
+ :root[data-theme="dark"] main>.tabs button.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}
+ :root[data-theme="dark"] main .stats .st:nth-child(2){border-left-color:#f59e0b}
+ :root[data-theme="dark"] main .stats .st:nth-child(3){border-left-color:#22c55e}
+ :root[data-theme="dark"] main .stats .st:nth-child(4){border-left-color:#38bdf8}
 }
+
+/* ===== Clean dashboard redesign: light default, rich accents ===== */
+:root,:root[data-theme="light"]{--pri:#6366f1;--pri2:#4f46e5;--side:#1e1b4b;--bg:#f4f6fb;--card:#ffffff;--tx:#0f172a;--mut:#64748b;--bd:#e7ebf3;color-scheme:light}
+body{background:var(--bg)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#ffffff;border-bottom:1px solid var(--bd);box-shadow:0 1px 2px rgba(15,23,42,.04);padding:14px 22px}
+header .logo{color:var(--tx);font-weight:800;font-size:20px}
+header .logo i{background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 6px 14px rgba(99,102,241,.3)}
+header #hadd{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 6px 16px rgba(99,102,241,.3);border-radius:12px}
+header .btn.ghost{background:#fff;color:var(--tx);border-color:var(--bd);border-radius:12px}
+.btn{background:linear-gradient(135deg,#6366f1,#7c3aed);box-shadow:0 4px 12px rgba(99,102,241,.22);border-radius:12px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--tx);border-color:var(--bd);box-shadow:none}
+.btn.wa{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 12px rgba(16,185,129,.25)}
+.btn.call{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 4px 12px rgba(14,165,233,.25)}
+.btn.pdf{background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 4px 12px rgba(245,158,11,.25)}
+.tabs{background:#eceff7;border-radius:14px}
+.tabs button{border-radius:10px}
+input,select{border-color:#d9deea;border-radius:12px;background:#fff}
+.rcard,.pc,.tw,.mini,.sec2{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.pc{padding:18px}
+.stats{gap:14px}
+.stats .st{border:0;border-radius:18px;padding:18px 20px;color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.10);background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.stats .st b,.stats .st span,.stats .st small{color:#fff}
+.stats .st b{font-size:30px;letter-spacing:-.02em}
+.stats .st span{opacity:.92;font-weight:600;text-transform:none;font-size:13px}
+.stats .st small{opacity:.8}
+.stats .st:nth-child(2){background:linear-gradient(135deg,#f59e0b,#f97316)}
+.stats .st:nth-child(3){background:linear-gradient(135deg,#10b981,#0d9488)}
+.stats .st:nth-child(4){background:linear-gradient(135deg,#ec4899,#db2777)}
+.stats .st:nth-child(n+5){background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+.t-ok{background:#dcfce7;color:#15803d}.t-warn{background:#fef3c7;color:#b45309}.t-bad{background:#fee2e2;color:#b91c1c}.t-new{background:#ede9fe;color:#6d28d9}
+.dt th{background:#f8fafc;color:#64748b}
+.dt tr:hover td{background:#f8faff}
+.menu{border-radius:14px}
+@media(min-width:900px){
+  body{background:var(--bg)!important}
+  main{padding:26px 30px 44px;gap:26px}
+  main>.tabs{background:linear-gradient(180deg,#1e1b4b 0%,#312e81 100%);border:0;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(30,27,75,.22)}
+  main>.tabs button{color:#c7d2fe;font-weight:600;border-radius:12px;padding:12px 14px}
+  main>.tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+  main>.tabs button.on{background:linear-gradient(135deg,#f472b6,#a855f7);color:#fff;box-shadow:0 8px 18px rgba(168,85,247,.35)}
+  main>div:not(.tabs) .rcard{padding:22px}
+  .wgrid{gap:18px}
+  .sec2 h3{font-size:16px}
+}
+.stats .st{border-left:0!important}
+@media(min-width:900px){:root[data-theme="dark"] main>.tabs{background:linear-gradient(180deg,#141b2d,#1b2540);box-shadow:0 14px 34px rgba(0,0,0,.4)}}
+.mini{background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none;padding:12px 0}
+.mini:last-child{border-bottom:0}
+/* dark mode (optional, from the menu) */
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b2d;--tx:#e6ebf5;--mut:#8b96ad;--bd:#222d46;--side:#0b1020;color-scheme:dark}
+:root[data-theme="dark"] header{background:#0b1020;border-bottom-color:#222d46}
+:root[data-theme="dark"] header .btn.ghost,:root[data-theme="dark"] .btn.ghost{background:#141b2d;color:var(--tx);border-color:#2a3754}
+:root[data-theme="dark"] .tabs{background:#0f1628}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#0f1628;border-color:#2a3754;color:var(--tx)}
+:root[data-theme="dark"] .dt th{background:#101828;color:#8b96ad}
+:root[data-theme="dark"] .dt tr:hover td{background:#18213a}
+:root[data-theme="dark"] .t-ok{background:rgba(34,197,94,.14);color:#4ade80}
+:root[data-theme="dark"] .t-warn{background:rgba(245,158,11,.14);color:#fbbf24}
+:root[data-theme="dark"] .t-bad{background:rgba(244,63,94,.14);color:#fb7185}
+:root[data-theme="dark"] .t-new{background:rgba(139,92,246,.18);color:#c4b5fd}
+
+/* ===== Top search bar and light sidebar (Zoho-like layout, own style) ===== */
+.gbar{display:none;align-items:center;gap:8px;background:#f1f4f9;border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin-left:12px;flex:1;max-width:560px}
+.gbar input{border:0;background:transparent;padding:10px 0;box-shadow:none}
+.gbar input:focus{outline:none}
+.gico{color:var(--mut);font-size:18px}
+@media(min-width:900px){
+  .gbar{display:flex}
+  #hadd{margin-left:0}
+}
+:root:not([data-theme="dark"]) main>.tabs{background:#ffffff;border:1px solid var(--bd);box-shadow:0 2px 10px rgba(15,23,42,.05);border-radius:16px}
+:root:not([data-theme="dark"]) main>.tabs button{color:#334155;font-weight:600}
+:root:not([data-theme="dark"]) main>.tabs button:hover{background:#f5f7fb;color:#0f172a}
+:root:not([data-theme="dark"]) main>.tabs button.on{background:#eef2ff;color:#4338ca;box-shadow:inset 3px 0 0 #6366f1}
+:root:not([data-theme="dark"]) main>.tabs .ni{filter:none}
+
+/* ===== Signature layout: hero, pipeline, bell ===== */
+.hero2{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border-radius:22px;background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 55%,#c026d3 100%);color:#fff;box-shadow:0 18px 40px rgba(79,70,229,.25);margin-bottom:18px}
+.hd{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.hs{opacity:.8;font-size:14px;margin-top:2px}
+.hm{margin:12px 0 16px;font-size:15px;line-height:1.5;opacity:.95;max-width:560px}
+.hm b{font-weight:800}
+.hb{background:rgba(255,255,255,.18)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important;box-shadow:none!important}
+.ringbox{text-align:center;flex:0 0 auto}
+.ringbox small{display:block;margin-top:2px;opacity:.9;font-size:12px;line-height:1.35}
+.board{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.col{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;min-height:120px}
+.colh{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.colh b{background:var(--bg);border-radius:99px;padding:2px 8px;color:var(--tx)}
+.kc{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 11px;margin-bottom:8px;cursor:pointer}
+.kc:hover{border-color:var(--pri)}
+.kc b{display:block;font-size:13px}
+.kc small{color:var(--mut);font-size:11px}
+#bell{position:relative}
+.bc{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px;min-width:18px;text-align:center;line-height:16px}
+@media(max-width:600px){.hero2{flex-direction:column-reverse;align-items:flex-start;padding:22px}.ringbox{align-self:flex-end}}
+
+/* ===== Policy detail (full screen) and form additions ===== */
+.pdfull{position:fixed;inset:0;z-index:21;background:var(--bg);overflow:auto}
+.pdwrap{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
+.pdtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}
+.pdt{flex:1;min-width:200px}
+.pdt h2{margin:0;font-size:24px}
+.pdt small{color:var(--mut)}
+.pdgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:800px){.pdgrid{grid-template-columns:1fr 1fr}}
+.pds h3{margin:0 0 8px;font-size:15px}
+.pdr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.pdr:last-child{border-bottom:0}
+.pdr span{color:var(--mut)}
+.pdr b{text-align:right}
+.pcl{cursor:pointer}
+.pcl:hover{border-color:var(--pri)}
+.trow{cursor:pointer}
+.odrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.odrow select{max-width:200px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -409,6 +523,8 @@ header #hadd{background:var(--pri);color:#fff}
 <section id="app" class="hide">
   <header>
     <div class="logo" onclick="goHome()" title="Go to home page"><i>✦</i>PolicyCare</div>
+    <div class="gbar"><span class="gico">⌕</span><input id="gs" placeholder="Search customer, policy, vehicle number…" autocomplete="off" onkeydown="if(event.key==='Enter')gSearch()"></div>
+    <button class="btn ghost sm" id="bell" onclick="setView('tod')" title="Today's tasks">🔔<span id="bc" class="bc hide">0</span></button>
     <button class="btn sm" id="hadd" onclick="$('fab').onclick()">＋ New</button>
     <div style="position:relative">
       <button class="btn ghost sm mbtn" onclick="tgm()">Menu ☰<i id="md" class="dot hide"></i></button>
@@ -422,7 +538,7 @@ header #hadd{background:var(--pri);color:#fff}
     </div>
   </header>
   <main>
-    <div class="tabs"><button id="tTod" class="on" onclick="setView('tod')"><span class="ni">🏠</span>Today</button><button id="tPol" onclick="setView('pol')"><span class="ni">📄</span>Policies</button><button id="tRen" onclick="setView('ren')"><span class="ni">🔁</span>Renewals</button><button id="tLead" onclick="setView('lead')"><span class="ni">👥</span>Leads</button><button id="tPos" onclick="setView('pos')"><span class="ni">🖼️</span>Poster</button><button id="tRep" onclick="setView('rep')"><span class="ni">📊</span>Report</button></div>
+    <div class="tabs"><button id="tTod" class="on" onclick="setView('tod')"><span class="ni">🏠</span>Today</button><button id="tPol" onclick="setView('pol')"><span class="ni">📄</span>Policies</button><button id="tRen" onclick="setView('ren')"><span class="ni">🔁</span>Renewals</button><button id="tLead" onclick="setView('lead')"><span class="ni">👥</span>Leads</button><button id="tRep" onclick="setView('rep')"><span class="ni">📊</span>Report</button></div>
     <div id="vTod"></div>
     <div id="vPol" class="hide">
       <input id="q" placeholder="Search name, mobile, policy or vehicle no." oninput="render()" style="margin-bottom:12px">
@@ -440,40 +556,6 @@ header #hadd{background:var(--pri);color:#fff}
       <input id="lq" placeholder="Search leads by name, mobile or notes" oninput="renderLeads()" style="margin-bottom:12px">
       <div id="lTop"></div>
       <div class="list" id="lList"></div>
-    </div>
-    <div id="vPos" class="hide">
-      <div class="rcard">
-        <h3>Vehicle insurance poster</h3>
-        <p class="hint">A new design is picked automatically every day. Your mobile number and email are added on it. Download it, or share it on WhatsApp.</p>
-        <div class="pgrid">
-          <div class="pprev"><canvas id="pcv" width="1080" height="1350"></canvas></div>
-          <div>
-            <label>Headline</label>
-            <input id="ph1" oninput="renderPoster()" autocomplete="off">
-            <label style="margin-top:10px">Offer line (optional)</label>
-            <input id="ph2" oninput="renderPoster()" placeholder="e.g. Renew this month and get a free check-up" autocomplete="off">
-            <label style="margin-top:10px">Design</label>
-            <select id="pdes" onchange="POS.idx=+this.value;renderPoster()"></select>
-            <div class="qrow" style="margin-top:12px">
-              <button class="btn ghost sm" onclick="pNext()">Another design</button>
-              <button class="btn ghost sm" onclick="$('pbg').click()">Use my car photo</button>
-              <button class="btn ghost sm" onclick="pBg(null)">Remove photo</button>
-            </div>
-            <input type="file" id="pbg" accept="image/*" class="hide" onchange="pBg(this)">
-            <div class="rcard" style="margin-top:14px;padding:14px">
-              <h3 style="font-size:14px">Your contact on the poster</h3>
-              <label>Agent name</label><input id="pan" onchange="pSaveProf()" autocomplete="off">
-              <label style="margin-top:8px">Agency name</label><input id="pag" onchange="pSaveProf()" autocomplete="off">
-              <label style="margin-top:8px">Mobile number</label><input id="pmo" type="tel" inputmode="numeric" maxlength="10" onchange="pSaveProf()" autocomplete="off">
-              <label style="margin-top:8px">Email</label><input id="pem" type="email" onchange="pSaveProf()" autocomplete="off">
-            </div>
-            <div class="acts" style="margin-top:14px">
-              <button class="btn" onclick="pDownload()">Download PNG</button>
-              <button class="btn wa" onclick="pShare()">Share on WhatsApp</button>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
     <div id="vRep" class="hide">
       <div class="prow"><label>Period</label><select id="rsel" onchange="perChg('r')"><option value="this">This month</option><option value="last">Last month</option><option value="3m">Last 3 months</option><option value="6m">Last 6 months</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom dates…</option></select></div>
@@ -516,8 +598,10 @@ header #hadd{background:var(--pri);color:#fff}
       <div class="full"><label>Payment received (₹)</label><input id="pay" type="number" inputmode="decimal"></div>
       <div><label>Payout (%)</label><input id="pc" type="number" inputmode="decimal" oninput="calcPo()" placeholder="e.g. 50"></div>
       <div><label>Payout amount (₹)</label><input id="po" type="number" inputmode="decimal"></div>
-      <div class="full sh">Policy copy (optional)</div>
-      <div class="full"><input id="file" type="file" accept="application/pdf,.pdf" onchange="pickFile(this)"><span class="fl" id="fn"></span></div>
+      <div class="full sh">Policy copy PDF *</div>
+      <div class="full"><input id="file" type="file" accept="application/pdf,.pdf" onchange="pickFile(this)"><span class="fl" id="fn">Required: attach the policy PDF to save.</span></div>
+      <div class="full sh">Other documents (optional)</div>
+      <div class="full"><div class="odrow"><select id="odt"><option>Aadhaar card</option><option>PAN card</option><option>Driving licence</option><option>RC book</option><option>Photo</option><option>Other</option></select><input type="file" id="odf" multiple accept="image/*,application/pdf,.pdf" onchange="pickDocs(this)"></div><span class="fl" id="odn">Add Aadhaar, PAN, RC or other papers. They are saved to this customer's documents.</span></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end">
       <button class="btn ghost" onclick="closeForm()">Cancel</button>
@@ -568,6 +652,7 @@ header #hadd{background:var(--pri);color:#fff}
   </div>
 </div></div>
 
+<div id="pd" class="pdfull hide"></div>
 <div id="cm" class="hide" onclick="if(event.target===this)closeCm()"><div class="cbox"><h3 id="cmh" style="margin:0 0 8px">Delete this policy?</h3><p id="cmt" style="color:var(--mut);margin:0 0 18px"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" onclick="closeCm()">Cancel</button><button class="btn danger" onclick="doDel()">Yes, delete</button></div></div></div>
 
 <script>
@@ -644,7 +729,7 @@ function pickFile(inp){var f=inp.files[0];pending=null;$('fn').textContent='';if
 if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){toast('Please choose a PDF file');inp.value='';return}
 var max=sb?10:1.5;if(f.size>max*1048576){toast('PDF is too large (max '+max+' MB'+(sb?'':' in demo mode')+')');inp.value='';return}
 pending=f;$('fn').textContent='Selected: '+f.name}
-function openForm(id){editId=id||null;pending=null;renewFrom=null;convL=null;var p=data.find(function(x){return x.id===id})||{};$('mt').textContent=id?'Edit Policy':'New Policy';
+function openForm(id){editId=id||null;pending=null;renewFrom=null;convL=null;odocs=[];var p=data.find(function(x){return x.id===id})||{};$('mt').textContent=id?'Edit Policy':'New Policy';
 F.forEach(function(k){$(k).value=p[k]==null?(k==='ty'?'Motor':k==='vt'?'Two-wheeler':''):p[k]});
 $('file').value='';$('fn').textContent=p.pdfName?'Attached: '+p.pdfName+' (choose a new file to replace it)':'';vis();sugg();$('modal').classList.remove('hide')}
 function closeForm(){$('modal').classList.add('hide')}
@@ -652,6 +737,7 @@ async function save(){var o={};F.forEach(function(k){o[k]=$(k).value.trim()});
 if(!o.name||!/^\d{10}$/.test(o.mob)||!o.pno||!o.co||!o.ed){toast('Name, 10-digit mobile, policy no., company and expiry date are required');return}
 if(o.ty!=='Motor'){o.vt='';o.vm='';o.vn=''}else o.vn=(o.vn||'').toUpperCase().replace(/\s+/g,'');
 var old=editId?(data.find(function(x){return x.id===editId})||{}):{};
+if(!pending&&!old.pdfName){toast('Policy copy PDF is required. Please attach the policy PDF.');return}
 o.id=editId||Date.now().toString(36);
 ['pdfPath','pdfName','pdfData','renewOf'].forEach(function(k){if(old[k])o[k]=old[k]});
 if(pending){try{
@@ -662,7 +748,7 @@ if(pending){try{
  o.pdfName=pending.name}catch(e){toast('PDF upload failed: '+(e.message||'error'));return}}
 if(!editId&&renewFrom)o.renewOf=renewFrom;renewFrom=null;
 if(editId){var i=data.findIndex(function(x){return x.id===editId});data[i]=o}else{data.unshift(o)}
-pending=null;persist();await cloud(o);if(convL){var ld=LEADS.find(function(x){return x.id===convL});convL=null;if(ld){ld.st='Won';persistX();await cloud(ld)}}closeForm();render();toast('Saved')}
+pending=null;persist();await cloud(o);if(convL){var ld=LEADS.find(function(x){return x.id===convL});convL=null;if(ld){ld.st='Won';persistX();await cloud(ld)}}if(odocs.length){var fl=await saveOtherDocs(o.mob,o.name);if(fl)toast(fl+' document(s) could not be saved')}closeForm();render();toast('Saved')}
 var delSel=null;
 function askDel(kind,id){var list=kind==='lead'?LEADS:kind==='doc'?DOCS:data,p=list.find(function(x){return x.id===id});if(!p)return;delSel={kind:kind,id:id};
 $('cmh').textContent=kind==='lead'?'Delete this lead?':kind==='doc'?'Delete this document?':'Delete this policy?';
@@ -805,10 +891,17 @@ return '<div class="mini"><div class="mi-main" onclick="openLead(\''+l.id+'\')">
 function sect(title,arr,fn,viewAll,empty){return '<div class="rcard sec2"><div class="sh2"><h3>'+title+' <span style="color:var(--mut);font-weight:500">('+arr.length+')</span></h3>'+(arr.length>5?'<button class="btn ghost sm" onclick="'+viewAll+'">View all</button>':'')+'</div>'+
 (arr.length?arr.slice(0,5).map(fn).join(''):'<p class="hint" style="margin:8px 0 0">'+empty+'</p>')+'</div>'}
 function renderToday(){var T=todayData(),dn=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-var h='<div class="row" style="align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Today</h2><small style="color:var(--mut)">'+dn+'</small></div><button class="btn ghost sm" onclick="sendSummary()">Send summary to my WhatsApp</button></div>';
+var done=data.filter(function(p){var d=days(p.ed);return d>=-30&&d<=7&&renewedBy(p)}).length;
+var tot=T.week.length+T.lapsed.length+done,pct=tot?Math.round(done/tot*100):100,C=2*Math.PI*40;
+var need=T.week.length+T.dueL.length+T.fu.length;
+var msg=need?'You have <b>'+T.week.length+'</b> renewals this week, <b>'+T.dueL.length+'</b> payments pending and <b>'+T.fu.length+'</b> lead follow-ups.':'Nothing urgent today. Nice work.';
+var ring='<svg width="104" height="104" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><circle cx="48" cy="48" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct/100)).toFixed(1)+'" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">'+pct+'%</text></svg>';
+var h='<div class="hero2"><div><div class="hd">'+greet()+'</div><div class="hs">'+dn+'</div><p class="hm">'+msg+'</p><button class="btn ghost sm hb" onclick="sendSummary()">Send summary to my WhatsApp</button></div>'+
+'<div class="ringbox">'+ring+'<small>Renewals handled<br>'+done+' of '+tot+'</small></div></div>';
 h+='<div class="stats">'+[['Renew this week',T.week.length,"goRen('next')"],['Missed in last 30 days',T.lapsed.length,"goRen('last','pend')"],['Payment pending',T.dueL.length,'goDue()'],['Lead follow-ups',T.fu.length,"goLeads('due')"]].map(function(c){return '<div class="st click" onclick="'+c[2]+'"><b>'+c[1]+'</b><span>'+c[0]+'</span><small>tap to view</small></div>'}).join('')+'</div>';
 h+='<div class="wgrid">'+sect('Renewals due in 7 days',T.week,function(p){return mini(p,'ren')},"goRen('next')",'No renewals in the next 7 days.')+sect('Payment pending',T.dueL,function(p){return mini(p,'pay')},'goDue()','No pending payments.')+sect('Lead follow-ups',T.fu,leadMini,"goLeads('due')",'No leads to follow up today. Add leads in the Leads tab.')+'</div>';
-$('vTod').innerHTML=h}
+$('vTod').innerHTML=h;
+var bc=$('bc');if(bc){bc.textContent=need;bc.classList.toggle('hide',!need)}}
 function sendSummary(){var T=todayData(),L=['*PolicyCare summary* – '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})];
 var sec=function(t,a,f){if(a.length){L.push('','*'+t+' ('+a.length+')*');a.slice(0,10).forEach(function(x){L.push('• '+f(x))});if(a.length>10)L.push('…and '+(a.length-10)+' more')}};
 sec('Renewals due in 7 days',T.week,function(p){return p.name+(p.vn?' ('+p.vn+')':'')+' – '+p.co+' – '+fd(p.ed)});
@@ -832,6 +925,7 @@ var chips=[['open','Open',open.length],['due','Follow-up due',dueL.length],['won
 var h='<div class="qrow">'+chips.map(function(c){return '<button class="btn ghost sm'+(LF===c[0]?' sel':'')+'" onclick="lflt(\''+c[0]+'\')">'+c[1]+' ('+c[2]+')</button>'}).join('')+'</div>';
 var L=(sets[LF]||open).filter(function(l){return !q||[l.name,l.mob,l.note,l.ty].join(' ').toLowerCase().indexOf(q)>-1});
 L=L.slice().sort(function(a,b){var af=a.fu||'9999',bf=b.fu||'9999';if(af!==bf)return af<bf?-1:1;return (b.created||'')<(a.created||'')?-1:1});
+if(!q){h='<div class="board">'+ST.map(function(st){var arr=LEADS.filter(function(l){return l.st===st});return '<div class="col"><div class="colh"><span>'+st+'</span><b>'+arr.length+'</b></div>'+(arr.slice(0,8).map(function(l){return '<div class="kc" onclick="openLead(\''+l.id+'\')"><b>'+esc(l.name)+'</b><small>'+esc(l.ty)+(l.fu?' · '+fd(l.fu):'')+'</small></div>'}).join('')||'<small style="color:var(--mut)">None</small>')+'</div>'}).join('')+'</div>'+h}
 $('lTop').innerHTML=h;$('lList').innerHTML=L.length?L.map(leadCard).join(''):'<div class="empty">'+(LEADS.length?'No leads here.':'No leads yet.<br>Tap “＋ New Lead” to add your first one.')+'</div>'}
 function openLead(id){editL=id||null;var l=LEADS.find(function(x){return x.id===id})||{};$('lmt').textContent=id?'Edit Lead':'New Lead';
 $('lname').value=l.name||'';$('lmob').value=l.mob||'';$('lty').value=l.ty||'Motor';$('lst').value=l.st||'New';$('lfu').value=l.fu||'';$('lpr').value=l.pr||'';$('lnote').value=l.note||'';$('lm').classList.remove('hide')}
@@ -890,68 +984,44 @@ function exportCsv(){var H=['Customer name','Mobile number','Policy number','Ins
 var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 var rows=[H.join(',')].concat(data.map(function(p){return K.map(function(k){return q(p[k])}).join(',')}));
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv'}));a.download='PolicyCare_policies_'+today()+'.csv';a.click()}
-/* ===== Poster ===== */
-var DES=[
- {n:'Teal road',bg:['#0f766e','#134e4a'],ac:'#5eead4',tx:'#ffffff',h:'Drive worry-free.',s:'Your car, covered on every road.',car:'#ffffff'},
- {n:'Midnight gold',bg:['#111827','#1f2937'],ac:'#f59e0b',tx:'#ffffff',h:'Your car. Your cover.',s:'Motor insurance that keeps you moving.',car:'#f59e0b'},
- {n:'Fresh light',bg:['#f0fdfa','#ccfbf1'],ac:'#0f766e',tx:'#0f172a',h:'Renew before you drive.',s:'Do not let your car cover lapse.',car:'#0f766e'},
- {n:'Sunrise',bg:['#f97316','#db2777'],ac:'#fde68a',tx:'#ffffff',h:'Covered on every road.',s:'Smart motor insurance for busy drivers.',car:'#ffffff'},
- {n:'Violet',bg:['#4c1d95','#7c3aed'],ac:'#c4b5fd',tx:'#ffffff',h:'Every kilometre, protected.',s:'Motor insurance that works for you.',car:'#ffffff'}];
-function dayIdx(){var d=new Date(),st=new Date(d.getFullYear(),0,0);return Math.floor((d-st)/864e5)%DES.length}
-function pLoad(){if(!sb){try{PROF=JSON.parse(ls('g','policycare_profile_'+mobile)||'{}')}catch(e){PROF={}}}
- if(!POS.inited){POS.inited=1;POS.idx=dayIdx()}
- $('pdes').innerHTML=DES.map(function(d,i){return '<option value="'+i+'">'+d.n+'</option>'}).join('');$('pdes').value=POS.idx;
- $('pan').value=PROF.name||'';$('pag').value=PROF.agency||'';$('pmo').value=PROF.mobile||(/^\d{10}$/.test(mobile)?mobile:'');$('pem').value=PROF.email||'';
- renderPoster()}
-function pSaveProf(){PROF={kind:'profile',id:'profile',name:$('pan').value.trim(),agency:$('pag').value.trim(),mobile:$('pmo').value.replace(/\D/g,'').slice(-10),email:$('pem').value.trim()};
- $('pmo').value=PROF.mobile;
- if(sb){cloud(PROF)}else{try{localStorage.setItem('policycare_profile_'+mobile,JSON.stringify(PROF))}catch(e){}}
- renderPoster()}
-function pNext(){POS.idx=(POS.idx+1)%DES.length;$('pdes').value=POS.idx;renderPoster()}
-function pBg(inp){var f=inp&&inp.files&&inp.files[0];if(!f){POS.bg=null;if(inp)inp.value='';renderPoster();return}
- var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){POS.bg=im;renderPoster()};im.src=r.result};r.readAsDataURL(f)}
-function wrapTxt(g,t,x,y,maxW,lh){var w=t.split(' '),line='';for(var i=0;i<w.length;i++){var test=line?line+' '+w[i]:w[i];if(g.measureText(test).width>maxW&&line){g.fillText(line,x,y);y+=lh;line=w[i]}else line=test}
- if(line){g.fillText(line,x,y);y+=lh}return y}
-function drawCar(g,c){g.save();g.fillStyle=c;g.beginPath();g.roundRect(230,880,620,110,44);g.fill();
- g.beginPath();g.moveTo(340,884);g.lineTo(420,790);g.lineTo(660,790);g.lineTo(740,884);g.closePath();g.fill();
- g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.moveTo(372,880);g.lineTo(436,814);g.lineTo(540,814);g.lineTo(540,880);g.closePath();g.fill();
- g.beginPath();g.moveTo(556,880);g.lineTo(556,814);g.lineTo(644,814);g.lineTo(708,880);g.closePath();g.fill();
- [[370,980],[710,980]].forEach(function(w){g.fillStyle='#111827';g.beginPath();g.arc(w[0],w[1],64,0,7);g.fill();g.fillStyle='#9ca3af';g.beginPath();g.arc(w[0],w[1],28,0,7);g.fill()});
- g.restore()}
-function renderPoster(){var cv=$('pcv');if(!cv)return;var g=cv.getContext('2d'),W=1080,H=1350,D=DES[POS.idx<0?dayIdx():POS.idx];
- var light=D.tx==='#0f172a';
- $('ph1').placeholder=D.h;
- var head=$('ph1').value.trim()||D.h,offer=$('ph2').value.trim();
- var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,D.bg[0]);gr.addColorStop(1,D.bg[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
- if(POS.bg){var sc=Math.max(W/POS.bg.width,H/POS.bg.height),dw=POS.bg.width*sc,dh=POS.bg.height*sc;g.drawImage(POS.bg,(W-dw)/2,(H-dh)/2,dw,dh);
-  var ov=g.createLinearGradient(0,0,0,H);ov.addColorStop(0,'rgba(0,0,0,.55)');ov.addColorStop(.6,'rgba(0,0,0,.35)');ov.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=ov;g.fillRect(0,0,W,H)}
- else{g.globalAlpha=.12;g.fillStyle=D.ac;g.beginPath();g.arc(930,190,300,0,7);g.fill();g.beginPath();g.arc(120,1080,240,0,7);g.fill();g.globalAlpha=1}
- var tx=POS.bg?'#ffffff':D.tx;
- g.fillStyle=POS.bg?'#ffffff':D.ac;g.font='700 34px Inter, Arial, sans-serif';g.fillText('MOTOR INSURANCE',80,120);
- g.fillStyle=tx;g.font='900 100px Inter, Arial, sans-serif';var y=wrapTxt(g,head,80,250,920,112);
- g.font='400 42px Inter, Arial, sans-serif';g.fillStyle=tx;y=wrapTxt(g,D.s,80,y+20,900,56);
- if(offer){g.font='700 38px Inter, Arial, sans-serif';var tw=g.measureText(offer).width+64;g.fillStyle=D.ac;g.beginPath();g.roundRect(80,y+30,Math.min(tw,920),74,37);g.fill();g.fillStyle='#111827';g.fillText(offer,112,y+80)}
- drawCar(g,D.car);
- g.fillStyle=light?'rgba(255,255,255,.75)':'rgba(0,0,0,.28)';g.beginPath();g.roundRect(60,1030,960,270,36);g.fill();
- g.fillStyle=light?'#0f172a':'#ffffff';var lines=[];
- if(PROF.name)lines.push(['700 54px Inter, Arial, sans-serif',PROF.name,58]);
- if(PROF.agency)lines.push(['500 36px Inter, Arial, sans-serif',PROF.agency,52]);
- if(PROF.mobile)lines.push(['600 40px Inter, Arial, sans-serif','Mobile: +91 '+PROF.mobile,52]);
- if(PROF.email)lines.push(['600 40px Inter, Arial, sans-serif','Email: '+PROF.email,52]);
- var yy=1100;lines.forEach(function(l){g.font=l[0];g.fillText(l[1],100,yy);yy+=l[2]});
- if(!lines.length){g.font='500 36px Inter, Arial, sans-serif';g.fillText('Add your name, mobile and email below',100,1150)}
-}
-function pBlob(cb){$('pcv').toBlob(cb,'image/png')}
-function pFileName(){return 'PolicyCare_poster_'+today()+'.png'}
-function pDownload(){pBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=pFileName();a.click()})}
-function pWaText(){return 'Hello,\n'+(PROF.name?'This is '+PROF.name+(PROF.agency?' from '+PROF.agency:'')+'.':'')+' For your car insurance (new policy or renewal), please contact me.'+(PROF.mobile?'\nMobile: +91 '+PROF.mobile:'')+(PROF.email?'\nEmail: '+PROF.email:'')}
-function pShare(){pBlob(function(b){var f=new File([b],pFileName(),{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Car insurance',text:pWaText()}).catch(function(){})}
- else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=pFileName();a.click();window.open('https://wa.me/?text='+encodeURIComponent(pWaText()),'_blank');toast('Poster downloaded. Attach it in WhatsApp.')}})}
-/* Theme switch (dark is the default) */
-function applyTheme(){var l=localStorage.getItem('policycare_theme')==='light';document.documentElement.setAttribute('data-theme',l?'light':'dark');var b=$('thb');if(b)b.textContent=l?'Dark mode':'Light mode'}
-function tgTheme(){var l=localStorage.getItem('policycare_theme')==='light';try{localStorage.setItem('policycare_theme',l?'dark':'light')}catch(e){}applyTheme()}
+function greet(){var h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function gSearch(){var v=$('gs').value.trim();if(!v)return;$('q').value=v;$('gs').blur();setView('pol')}
+/* Theme switch (light is the default) */
+function applyTheme(){var l=localStorage.getItem('policycare_theme')==='dark';document.documentElement.setAttribute('data-theme',l?'dark':'light');var b=$('thb');if(b)b.textContent=l?'Light mode':'Dark mode'}
+function tgTheme(){var l=localStorage.getItem('policycare_theme')==='dark';try{localStorage.setItem('policycare_theme',l?'light':'dark')}catch(e){}applyTheme()}
 applyTheme();
+/* Other documents in the policy form */
+var odocs=[];
+function pickDocs(inp){odocs=Array.prototype.slice.call(inp.files||[]);$('odn').textContent=odocs.length?odocs.length+' file(s) ready: '+odocs.map(function(f){return f.name}).join(', '):'Add Aadhaar, PAN, RC or other papers. They are saved to this customer\'s documents.'}
+async function addDocFile(f,label,mob,name){var isImg=/^image\//.test(f.type),isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+ if(!isImg&&!isPdf)throw new Error('type');var blob=f,ext=isPdf?'pdf':'jpg';if(isImg){try{blob=await compressImg(f)}catch(e){blob=f}}
+ var max=sb?10:1.2;if(blob.size>max*1048576)throw new Error('size');
+ var o={id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind:'doc',mob:mob,name:name,label:label,fileName:f.name,ext:ext,added:today()};
+ if(sb){var path=uid+'/kyc/'+o.id+'.'+ext;var up=await sb.storage.from('policy-pdfs').upload(path,blob,{contentType:isPdf?'application/pdf':'image/jpeg'});if(up.error)throw up.error;o.path=path}
+ else{o.dataUrl=await new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(blob)})}
+ DOCS.unshift(o);await cloud(o)}
+async function saveOtherDocs(mob,name){var lbl=$('odt').value,fails=0;
+ for(var i=0;i<odocs.length;i++){try{await addDocFile(odocs[i],lbl,mob,name)}catch(e){fails++}}
+ persistX();odocs=[];return fails}
+
+/* Policy detail: full screen */
+var pdId=null;
+function openPol(id){pdId=id;renderPol();$('pd').classList.remove('hide');window.scrollTo(0,0)}
+function closePol(){pdId=null;$('pd').classList.add('hide')}
+function renderPol(){var p=data.find(function(x){return x.id===pdId});if(!p){closePol();return}
+ var d=days(p.ed),rb=renewedBy(p),du=dueAmt(p),t=stTag(p),docs=docsOf(p.mob),id=p.id,mot=p.ty==='Motor';
+ var sec=function(title,body){return '<div class="rcard pds"><h3>'+title+'</h3>'+body+'</div>'};
+ var row=function(k,v){return '<div class="pdr"><span>'+k+'</span><b>'+v+'</b></div>'};
+ var top='<div class="pdtop"><button class="btn ghost sm" onclick="closePol()">← Back</button><div class="pdt"><h2>'+esc(p.name)+'</h2><small>'+esc(p.co)+' · '+esc(p.ty)+' · '+esc(p.pno)+'</small></div><span class="tag '+t[0]+'">'+t[1]+'</span>'+
+  '<div class="acts"><button class="btn sm ghost" onclick="closePol();openForm(\''+id+'\')">Edit</button>'+(!rb&&d<=30?'<button class="btn sm" onclick="closePol();renew(\''+id+'\')">Renew</button>':'')+'<button class="btn sm danger" onclick="closePol();askDel(\'policy\',\''+id+'\')">Delete</button></div></div>';
+ var cust=sec('Customer',row('Name',esc(p.name))+row('Mobile','+91 '+esc(p.mob))+'<div class="acts" style="margin-top:12px"><button class="btn sm wa" onclick="waTo(\''+p.mob+'\')">WhatsApp</button><button class="btn sm call" onclick="callp(\''+id+'\')">Call</button><button class="btn sm ghost" onclick="openDocs(\''+p.mob+'\')">Documents ('+docs.length+')</button></div>');
+ var pol=sec('Policy',row('Company',esc(p.co))+row('Type',esc(p.ty))+row('Policy number',esc(p.pno))+row('Start date',fd(p.sd))+row('Expiry / renewal',fd(p.ed))+row('Status',t[1]));
+ var veh=mot?sec('Vehicle',row('Vehicle type',esc(p.vt||'—'))+row('Model',esc(p.vm||'—'))+row('Vehicle number',esc(p.vn||'—'))):'';
+ var pay=sec('Premium and payment',row('Amount without GST',p.am?inr(p.am):'—')+row('Premium (with GST)',inr(p.pr))+(p.dc?row('Discount',inr(p.dc)):'')+row('Payout'+(p.pc?' ('+esc(p.pc)+'%)':''),p.po?inr(p.po):'—')+row('Received',inr(p.pay))+
+  '<div class="pdr"><span>Balance</span><b style="color:'+(du?'var(--bad)':'#16a34a')+'">'+(du?'Pending '+inr(du):'Paid in full')+'</b></div>'+(du?'<div class="acts" style="margin-top:12px"><button class="btn sm wa" onclick="waPay(\''+id+'\')">Send payment reminder</button></div>':''));
+ var copy=sec('Policy copy',p.pdfName?row('File',esc(p.pdfName))+'<div class="acts" style="margin-top:12px"><button class="btn sm" onclick="viewCopy(\''+id+'\')">Open PDF</button></div>':'<p class="hint">No PDF attached.</p>');
+ var dl=docs.length?docs.map(function(x){return '<div class="pdr"><span>'+esc(x.label)+'</span><b><button class="btn sm ghost" onclick="viewDoc(\''+x.id+'\')">View</button></b></div>'}).join(''):'<p class="hint">No documents for this customer yet.</p>';
+ $('pd').innerHTML='<div class="pdwrap">'+top+'<div class="pdgrid">'+cust+pol+veh+pay+copy+sec('Documents',dl)+'</div></div>'}
 /* Suggestions from old policies */
 var COS=['LIC','HDFC Ergo','ICICI Lombard','Bajaj Allianz','New India Assurance','Star Health','Tata AIG','SBI General'];
 function opt(v,l){return '<option value="'+esc(v)+'">'+esc(l||'')+'</option>'}
@@ -992,11 +1062,10 @@ if(p.ty!=='Motor')$('pno').value=p.pno||'';
 if(p.ed){var d=new Date(p.ed+'T00:00:00');d.setDate(d.getDate()+1);$('sd').value=iso(d);calcEd()}
 vis()}
 /* Monthly report */
-function setView(v){var map={tod:'Tod',pol:'Pol',ren:'Ren',lead:'Lead',pos:'Pos',rep:'Rep'};
+function setView(v){var map={tod:'Tod',pol:'Pol',ren:'Ren',lead:'Lead',rep:'Rep'};
 Object.keys(map).forEach(function(k){var on=v===k;$('v'+map[k]).classList.toggle('hide',!on);$('t'+map[k]).classList.toggle('on',on)});
 var f=$('fab');f.textContent=v==='lead'?'＋ New Lead':'＋ New Policy';f.onclick=v==='lead'?function(){openLead()}:function(){openForm()};$('hadd').textContent=v==='lead'?'＋ New lead':'＋ New policy';
 if(v==='tod')renderToday();if(v==='pol')render();if(v==='ren')renderRen();if(v==='lead')renderLeads();
-if(v==='pos')pLoad();
 if(v==='rep'){if(!repInit){repInit=1;$('rsel').value='this';perDates('r','this')}rep()}window.scrollTo(0,0)}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function bdate(p){if(p.sd)return p.sd;var t=parseInt(p.id,36);if(!isFinite(t)||t<1e11)return '';return iso(new Date(t))}
@@ -1042,19 +1111,11 @@ function tgl(id){var e=$('mo-'+id),b=$('mb-'+id),h=e.classList.contains('hide');
 function waHi(id){var p=data.find(function(x){return x.id===id});if(!p)return;
 var m='Hello '+p.name+',\nHope you are doing well. This is regarding your '+p.co+' '+p.ty+' policy ('+p.pno+(p.vn?', '+p.vn:'')+'). Please get in touch if you need any help. Thank you!';
 window.open('https://wa.me/91'+p.mob+'?text='+encodeURIComponent(m),'_blank')}
-function card(p){var d=days(p.ed),rb=renewedBy(p),du=dueAmt(p),need=!rb&&d<=30,id=p.id;
-var t=rb?['t-ok','Renewed ✓']:d<0?['t-bad','Expired '+(-d)+'d ago']:d===0?['t-warn','Expires today']:d<=30?['t-warn',d+' days left']:['t-ok','Active'];
-var mode=need?'ren':du?'pay':'hi',wl=mode==='ren'?'WhatsApp renewal':mode==='pay'?'WhatsApp payment':'WhatsApp',wf=mode==='ren'?'wa':mode==='pay'?'waPay':'waHi';
-var q=function(f,l,c){return '<button class="btn sm '+(c||'ghost')+'" onclick="'+f+'(\''+id+'\')">'+l+'</button>'};
-var info='<div class="kv" style="margin:10px 0"><div><span>Type</span>'+esc(p.ty)+'</div><div><span>Received</span>'+inr(p.pay)+'</div><div><span>Start date</span>'+fd(p.sd)+'</div>'+
-(p.dc?'<div><span>Discount</span>'+inr(p.dc)+'</div>':'')+(p.po?'<div><span>Payout</span>'+inr(p.po)+(p.pc?' ('+esc(p.pc)+'%)':'')+'</div>':'')+(rb?'<div><span>Renewed on</span>'+fd(bdate(rb))+'</div>':'')+
-((p.vm||p.vt)?'<div style="grid-column:1/-1"><span>Vehicle</span>'+esc(p.vt)+(p.vm?' · '+esc(p.vm):'')+'</div>':'')+'</div>';
-var extra='<div class="acts">'+(du&&mode!=='pay'?q('waPay','Payment reminder'):'')+(!rb&&mode!=='ren'?q('wa','Renewal message'):'')+(!rb&&!need?q('renew','Renew'):'')+
-q('pdf','Summary PDF')+'<button class="btn sm ghost" onclick="openDocs(\''+p.mob+'\')">Documents</button>'+(p.pdfName?q('viewCopy','Policy copy'):'')+q('openForm','Edit')+q('del','Delete')+'</div>';
-return '<div class="pc"><div class="row"><div><h3 class="lnk" onclick="openCust(\''+p.mob+'\')">'+esc(p.name)+(p.vn?' · '+esc(p.vn):'')+'</h3><small>+91 '+esc(p.mob)+' · '+esc(p.co)+'</small></div><span class="tag '+t[0]+'">'+t[1]+'</span></div>'+
-'<div class="kv" style="grid-template-columns:1fr 1fr 1.2fr"><div><span>Policy no.</span>'+esc(p.pno)+'</div><div><span>Expiry</span>'+fd(p.ed)+'</div><div><span>Premium</span>'+inr(p.pr)+(du?' <small style="color:var(--bad)">(due '+inr(du)+')</small>':'')+'</div></div>'+
-'<div class="acts">'+q(wf,wl,'wa')+q('callp','Call','call')+(need?q('renew','Renew',''):'')+'<button class="btn sm ghost" id="mb-'+id+'" onclick="tgl(\''+id+'\')">More ▾</button></div>'+
-'<div class="more hide" id="mo-'+id+'">'+info+extra+'</div></div>'}
+function card(p){var d=days(p.ed),rb=renewedBy(p),du=dueAmt(p),need=!rb&&d<=30,id=p.id,t=stTag(p);
+var wf=rb?'waHi':du?'waPay':'wa',wl=rb?'WhatsApp':du?'WhatsApp payment':'WhatsApp renewal';
+return '<div class="pc pcl" onclick="openPol(\''+id+'\')"><div class="row"><div><h3>'+esc(p.name)+(p.vn?' · '+esc(p.vn):'')+'</h3><small>+91 '+esc(p.mob)+' · '+esc(p.co)+' · '+esc(p.ty)+'</small></div><span class="tag '+t[0]+'">'+t[1]+'</span></div>'+
+'<div class="kv"><div><span>Policy no.</span>'+esc(p.pno)+'</div><div><span>Expiry</span>'+fd(p.ed)+'</div><div><span>Premium</span>'+inr(p.pr)+'</div><div><span>Payment</span>'+(du?'<b style="color:var(--bad)">Pending '+inr(du)+'</b>':'<b style="color:#16a34a">Paid</b>')+'</div></div>'+
+'<div class="acts" onclick="event.stopPropagation()"><button class="btn sm wa" onclick="'+wf+'(\''+id+'\')">'+wl+'</button><button class="btn sm call" onclick="callp(\''+id+'\')">Call</button>'+(need?'<button class="btn sm ghost" onclick="renew(\''+id+'\')">Renew</button>':'')+'</div></div>'}
 function render(){if($('vTod')&&!$('vTod').classList.contains('hide'))setTimeout(renderToday,0);if($('vLead')&&!$('vLead').classList.contains('hide'))setTimeout(renderLeads,0);if($('vRep')&&!$('vRep').classList.contains('hide'))setTimeout(rep,0);if($('vRen')&&!$('vRen').classList.contains('hide'))setTimeout(renderRen,0);
 if(!P.init){P.init=1;$('psel').value='this';perDates('p','this')}
 var f=$('pf').value,t=$('pt').value,q=$('q').value.trim().toLowerCase(),qv=q.replace(/[\s-]/g,'');
@@ -1079,7 +1140,7 @@ $('lh').innerHTML='<div class="row" style="margin:6px 0 12px;align-items:center"
 $('list').classList.toggle('plain',wide());$('list').innerHTML=L.length?(wide()?tbl(L):L.map(card).join('')):'<div class="empty">No policies found.</div>'}
 function wide(){return !!(window.matchMedia&&matchMedia('(min-width:900px)').matches)}
 function stTag(p){var rb=renewedBy(p),d=days(p.ed);return rb?['t-ok','Renewed']:d<0?['t-bad','Expired']:d<=30?['t-warn',d+' days left']:['t-ok','Active']}
-function tbl(L){return '<div class="tw"><table class="dt"><thead><tr><th>Customer</th><th>Company</th><th>Type</th><th>Policy no.</th><th>Expiry</th><th class="r">Premium</th><th class="r">Due</th><th>Status</th><th></th></tr></thead><tbody>'+L.map(function(p){var t=stTag(p),du=dueAmt(p),rb=renewedBy(p);return '<tr><td><b class="lnk" onclick="openCust(\''+p.mob+'\')">'+esc(p.name)+'</b><br><small style="color:var(--mut)">+91 '+esc(p.mob)+(p.vn?' · '+esc(p.vn):'')+'</small></td><td>'+esc(p.co)+'</td><td>'+esc(p.ty)+'</td><td>'+esc(p.pno)+'</td><td>'+fd(p.ed)+'</td><td class="r">'+inr(p.pr)+'</td><td class="r">'+(du?'<b style="color:var(--bad)">'+inr(du)+'</b>':'—')+'</td><td><span class="tag '+t[0]+'">'+t[1]+'</span></td>'+'<td class="r"><button class="btn sm wa" onclick="'+(rb?'waHi':du?'waPay':'wa')+'(\''+p.id+'\')">WhatsApp</button> <button class="btn sm ghost" onclick="openForm(\''+p.id+'\')">Edit</button></td></tr>'}).join('')+'</tbody></table></div>'}
+function tbl(L){return '<div class="tw"><table class="dt"><thead><tr><th>Customer</th><th>Company</th><th>Type</th><th>Policy no.</th><th>Expiry</th><th class="r">Premium</th><th class="r">Due</th><th>Status</th><th></th></tr></thead><tbody>'+L.map(function(p){var t=stTag(p),du=dueAmt(p),rb=renewedBy(p);return '<tr class="trow" onclick="openPol(\''+p.id+'\')"><td><b class="lnk" onclick="event.stopPropagation();openCust(\''+p.mob+'\')">'+esc(p.name)+'</b><br><small style="color:var(--mut)">+91 '+esc(p.mob)+(p.vn?' · '+esc(p.vn):'')+'</small></td><td>'+esc(p.co)+'</td><td>'+esc(p.ty)+'</td><td>'+esc(p.pno)+'</td><td>'+fd(p.ed)+'</td><td class="r">'+inr(p.pr)+'</td><td class="r">'+(du?'<b style="color:var(--bad)">'+inr(du)+'</b>':'—')+'</td><td><span class="tag '+t[0]+'">'+t[1]+'</span></td>'+'<td class="r" onclick="event.stopPropagation()"><button class="btn sm wa" onclick="'+(rb?'waHi':du?'waPay':'wa')+'(\''+p.id+'\')">WhatsApp</button> <button class="btn sm ghost" onclick="openForm(\''+p.id+'\')">Edit</button></td></tr>'}).join('')+'</tbody></table></div>'}
 function rseg(s){R.seg=s;R.f='all';renderRen()}
 function rflt(f){R.f=f;renderRen()}
 function renderRen(){var next=[],last=[],over=[];
