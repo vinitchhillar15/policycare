@@ -417,6 +417,7 @@ input,select{border-color:#d9deea;border-radius:12px;background:#fff}
 .odrow select{max-width:200px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -728,7 +729,7 @@ var F=['name','mob','pno','co','ty','am','dc','pr','pc','po','pay','sd','ed','vt
 function pickFile(inp){var f=inp.files[0];pending=null;$('fn').textContent='';if(!f)return;
 if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){toast('Please choose a PDF file');inp.value='';return}
 var max=sb?10:1.5;if(f.size>max*1048576){toast('PDF is too large (max '+max+' MB'+(sb?'':' in demo mode')+')');inp.value='';return}
-pending=f;$('fn').textContent='Selected: '+f.name}
+pending=f;$('fn').textContent='Selected: '+f.name;readPdf(f)}
 function openForm(id){editId=id||null;pending=null;renewFrom=null;convL=null;odocs=[];var p=data.find(function(x){return x.id===id})||{};$('mt').textContent=id?'Edit Policy':'New Policy';
 F.forEach(function(k){$(k).value=p[k]==null?(k==='ty'?'Motor':k==='vt'?'Two-wheeler':''):p[k]});
 $('file').value='';$('fn').textContent=p.pdfName?'Attached: '+p.pdfName+' (choose a new file to replace it)':'';vis();sugg();$('modal').classList.remove('hide')}
@@ -1022,6 +1023,54 @@ function renderPol(){var p=data.find(function(x){return x.id===pdId});if(!p){clo
  var copy=sec('Policy copy',p.pdfName?row('File',esc(p.pdfName))+'<div class="acts" style="margin-top:12px"><button class="btn sm" onclick="viewCopy(\''+id+'\')">Open PDF</button></div>':'<p class="hint">No PDF attached.</p>');
  var dl=docs.length?docs.map(function(x){return '<div class="pdr"><span>'+esc(x.label)+'</span><b><button class="btn sm ghost" onclick="viewDoc(\''+x.id+'\')">View</button></b></div>'}).join(''):'<p class="hint">No documents for this customer yet.</p>';
  $('pd').innerHTML='<div class="pdwrap">'+top+'<div class="pdgrid">'+cust+pol+veh+pay+copy+sec('Documents',dl)+'</div></div>'}
+/* ===== Read policy PDF and fill the empty fields ===== */
+async function readPdf(f){
+ if(!window.pdfjsLib){$('fn').textContent='Selected: '+f.name+' · auto-read needs internet. Please fill manually.';return}
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,txt='';
+  for(var i=1;i<=Math.min(doc.numPages,4);i++){var pg=await doc.getPage(i),c=await pg.getTextContent();txt+=c.items.map(function(it){return it.str}).join(' ')+'\n'}
+  if(txt.replace(/\s/g,'').length<40){$('fn').textContent='Selected: '+f.name+' · no text found (scanned PDF?). Please fill manually.';return}
+  var n=applyParsed(parsePolicyText(txt));
+  $('fn').textContent=n?'Selected: '+f.name+' · read from PDF: '+READ.join(', ')+'. Please check before saving.':'Selected: '+f.name+' · could not find the details automatically. Please fill manually.';
+ }catch(e){$('fn').textContent='Selected: '+f.name+' · could not read this PDF. Please fill manually.'}}
+function parsePolicyText(t){var R={},m,DT='(\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}\\s?[A-Za-z]{3,9}\\s?\\d{4})';
+ var money=function(x){return parseFloat(String(x).replace(/,/g,''))};
+ var lab=function(re){var x=t.match(new RegExp(re,'i'));return x?x[1]:''};
+ if(m=t.match(/(?:policy\s*(?:no|number|num)\.?|policy\s*#)\s*[:\-]?\s*([A-Z0-9\/\-]{5,30})/i))R.pno=m[1];
+ if(m=t.match(/(?:registration\s*(?:no|number)\.?|reg\.?\s*no\.?|vehicle\s*(?:no|number)\.?)\s*[:\-]?\s*([A-Z]{2}\s?\d{1,2}\s?[A-Z]{0,3}\s?\d{3,4})/i))R.vn=m[1].toUpperCase().replace(/[^A-Z0-9]/g,'');
+ else if(m=t.match(/\b([A-Z]{2}\s?\d{1,2}\s?[A-Z]{1,3}\s?\d{4})\b/))R.vn=m[1].replace(/\s/g,'');
+ if(m=t.match(/(?:insured\s*name|name\s*of\s*(?:the\s*)?insured|proposer\s*name|name\s*of\s*proposer|policy\s*holder(?:'s)?\s*name|customer\s*name)\s*[:\-]?\s*([A-Za-z][A-Za-z .]{2,40})/i))R.name=m[1].split(/\s(?:Address|Mobile|Email|Date|DOB|Gender|Age|Policy|Nominee|Father|Occupation|Phone|Contact|Name)\b/i)[0].trim();
+ if(m=t.match(/(?:mobile|mob\.?|phone|contact\s*no\.?|cell)\s*(?:no\.?|number)?\s*[:\-]?\s*(?:\+?91[\s-]?)?([6-9]\d{9})\b/i))R.mob=m[1];
+ R.sd=lab('(?:policy\\s*start\\s*date|start\\s*date|period\\s*from|from\\s*date|commencement\\s*date|inception\\s*date|risk\\s*start\\s*date|issue\\s*date)\\s*[:\\-]?\\s*'+DT);
+ R.ed=lab('(?:policy\\s*end\\s*date|expiry\\s*date|end\\s*date|valid\\s*till|valid\\s*upto|valid\\s*up\\s*to|period\\s*to|expires?\\s*on|expiry)\\s*[:\\-]?\\s*'+DT);
+ var FT=t.match(new RegExp('from\\s*[:\\-]?\\s*'+DT+'\\s*(?:to|till|upto|up\\s*to)\\s*[:\\-]?\\s*'+DT,'i'));if(FT){if(!R.sd)R.sd=FT[1];if(!R.ed)R.ed=FT[2]}
+ if(m=t.match(/(?:total\s*premium|gross\s*premium|total\s*amount\s*payable|premium\s*payable|amount\s*payable)\s*(?:\([^)]*\))?\s*[:\-]?\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i))R.pr=money(m[1]);
+ if(m=t.match(/(?:net\s*premium|basic\s*premium|premium\s*(?:excluding|ex)\s*gst)\s*[:\-]?\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i))R.am=money(m[1]);
+ if(!R.pr&&(m=t.match(/(?<!net\s)(?<!basic\s)(?<!gst\s)\bpremium\s*[:\-]?\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i)))R.pr=money(m[1]);
+ var CO=[['HDFC ERGO','HDFC Ergo'],['ICICI LOMBARD','ICICI Lombard'],['BAJAJ ALLIANZ','Bajaj Allianz'],['NEW INDIA ASSURANCE','New India Assurance'],['STAR HEALTH','Star Health'],['TATA AIG','Tata AIG'],['SBI GENERAL','SBI General'],['CARE HEALTH','Care Health'],['NIVA BUPA','Niva Bupa'],['LIFE INSURANCE CORPORATION','LIC'],['RELIANCE GENERAL','Reliance General'],['ORIENTAL INSURANCE','Oriental Insurance'],['UNITED INDIA','United India'],['NATIONAL INSURANCE','National Insurance'],['GO DIGIT','Digit'],['ACKO','Acko'],['MANIPAL CIGNA','Manipal Cigna'],['MAX LIFE','Max Life'],['HDFC LIFE','HDFC Life'],['SBI LIFE','SBI Life'],['ICICI PRUDENTIAL','ICICI Prudential'],['TATA AIA','Tata AIA'],['IFFCO TOKIO','IFFCO Tokio']];
+ var U=t.toUpperCase();for(var i=0;i<CO.length;i++){if(U.indexOf(CO[i][0])>-1){R.co=CO[i][1];break}}
+ if(R.vn)R.ty='Motor';
+ else if(/own\s*damage|third\s*party|motor|two\s*wheeler|private\s*car/i.test(t))R.ty='Motor';
+ else if(/mediclaim|health\s*insurance|health\s*policy/i.test(t))R.ty='Health';
+ else if(/term\s*(?:plan|insurance)/i.test(t))R.ty='Term';
+ else if(/life\s*insurance|endowment|money\s*back|ulip/i.test(t))R.ty='Life';
+ else if(/travel/i.test(t))R.ty='Travel';
+ if(m=t.match(/(?:make\s*\/?\s*model|vehicle\s*model|model\s*name|make\s*&\s*model)\s*[:\-]?\s*([A-Za-z0-9][A-Za-z0-9 .\-]{2,40}?)(?=\s(?:Year|Fuel|Engine|Chassis|Registration|Reg|Colour|Color|CC|Seating|Body|Variant|Policy)\b|$)/i))R.vm=m[1].trim();
+ if(R.vn){if(/two\s*wheeler|2\s*wheeler|bike|scooter/i.test(t))R.vt='Two-wheeler';else if(/commercial|goods\s*carrying|taxi/i.test(t))R.vt='Commercial';else if(/private\s*car|\bcar\b/i.test(t))R.vt='Car'}
+ return R}
+var READ=[],RLBL={name:'name',mob:'mobile',pno:'policy no.',co:'company',vn:'vehicle no.',vm:'model',sd:'start date',ed:'expiry',pr:'premium',am:'amount',ty:'type',vt:'vehicle type'};
+function applyParsed(R){var n=0;READ=[];
+ var set=function(id,v){if(v===undefined||v===null||v==='')return;var el=$(id);if(!el||String(el.value).trim()!=='')return;el.value=v;n++;READ.push(RLBL[id]||id)};
+ set('name',R.name);set('mob',R.mob);set('pno',R.pno);set('co',R.co);set('vn',R.vn);set('vm',R.vm);
+ if(R.pr&&!$('pr').value.trim()){$('pr').value=n2(R.pr);n++;READ.push('premium')}
+ if(R.pr&&!R.am&&!$('am').value.trim()){$('am').value=n2(R.pr/1.18)}
+ if(R.am&&!$('am').value.trim()){$('am').value=n2(R.am);n++;READ.push('amount')}
+ set('sd',toIsoDate(R.sd));set('ed',toIsoDate(R.ed));
+ if(R.ty){$('ty').value=R.ty;n++;READ.push('type')}
+ if(R.vt){$('vt').value=R.vt;n++;READ.push('vehicle type')}
+ vis();
+ if($('sd').value&&!$('ed').value)calcEd();
+ return n}
 /* Suggestions from old policies */
 var COS=['LIC','HDFC Ergo','ICICI Lombard','Bajaj Allianz','New India Assurance','Star Health','Tata AIG','SBI General'];
 function opt(v,l){return '<option value="'+esc(v)+'">'+esc(l||'')+'</option>'}
