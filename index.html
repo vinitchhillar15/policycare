@@ -525,7 +525,6 @@ input,select{border-color:#d9deea;border-radius:12px;background:#fff}
   <header>
     <div class="logo" onclick="goHome()" title="Go to home page"><i>✦</i>PolicyCare</div>
     <div class="gbar"><span class="gico">⌕</span><input id="gs" placeholder="Search customer, policy, vehicle number…" autocomplete="off" onkeydown="if(event.key==='Enter')gSearch()"></div>
-    <button class="btn ghost sm" id="bell" onclick="setView('tod')" title="Today's tasks">🔔<span id="bc" class="bc hide">0</span></button>
     <button class="btn sm" id="hadd" onclick="$('fab').onclick()">＋ New</button>
     <div style="position:relative">
       <button class="btn ghost sm mbtn" onclick="tgm()">Menu ☰<i id="md" class="dot hide"></i></button>
@@ -539,9 +538,8 @@ input,select{border-color:#d9deea;border-radius:12px;background:#fff}
     </div>
   </header>
   <main>
-    <div class="tabs"><button id="tTod" class="on" onclick="setView('tod')"><span class="ni">🏠</span>Today</button><button id="tPol" onclick="setView('pol')"><span class="ni">📄</span>Policies</button><button id="tRen" onclick="setView('ren')"><span class="ni">🔁</span>Renewals</button><button id="tLead" onclick="setView('lead')"><span class="ni">👥</span>Leads</button><button id="tRep" onclick="setView('rep')"><span class="ni">📊</span>Report</button></div>
-    <div id="vTod"></div>
-    <div id="vPol" class="hide">
+    <div class="tabs"><button id="tPol" class="on" onclick="setView('pol')"><span class="ni">📄</span>Policies</button><button id="tRen" onclick="setView('ren')"><span class="ni">🔁</span>Renewals</button><button id="tLead" onclick="setView('lead')"><span class="ni">👥</span>Leads</button><button id="tRep" onclick="setView('rep')"><span class="ni">📊</span>Report</button></div>
+    <div id="vPol">
       <input id="q" placeholder="Search name, mobile, policy or vehicle no." oninput="render()" style="margin-bottom:12px">
       <div class="prow"><label>Showing</label><select id="psel" onchange="perChg('p')"><option value="this">This month</option><option value="last">Last month</option><option value="3m">Last 3 months</option><option value="6m">Last 6 months</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom dates…</option></select></div>
       <div id="pcd" class="bar hide" style="align-items:flex-end">
@@ -595,7 +593,7 @@ input,select{border-color:#d9deea;border-radius:12px;background:#fff}
       <div><label>Amount without GST (₹)</label><input id="am" type="number" inputmode="decimal" oninput="calcAm()"></div>
       <div><label>Discount (₹)</label><input id="dc" type="number" inputmode="decimal" placeholder="e.g. 1000" oninput="calcAm()"></div>
       <div><label>Premium incl. 18% GST (₹)</label><input id="pr" type="number" inputmode="decimal"></div>
-      <div class="full" style="margin-top:-4px"><span class="fl">Premium = amount + 18% GST − discount, auto-filled and editable. Payout is calculated on the amount without GST.</span><span class="fl" id="dcs" style="color:var(--pri);font-weight:600"></span></div>
+      <div class="full" style="margin-top:-4px"><span class="fl">Premium = amount + 18% GST (full price, auto-filled). Discount is given to the customer, who pays premium − discount. Payout is calculated on the amount without GST.</span><span class="fl" id="dcs" style="color:var(--pri);font-weight:600"></span></div>
       <div class="full"><label>Payment received (₹)</label><input id="pay" type="number" inputmode="decimal"></div>
       <div><label>Payout (%)</label><input id="pc" type="number" inputmode="decimal" oninput="calcPo()" placeholder="e.g. 50"></div>
       <div><label>Payout amount (₹)</label><input id="po" type="number" inputmode="decimal"></div>
@@ -774,7 +772,7 @@ async function pdf(id){var p=data.find(function(x){return x.id===id});
 try{var J=window.jspdf.jsPDF,d=new J();d.setFillColor(79,70,229);d.rect(0,0,210,28,'F');d.setTextColor(255);d.setFontSize(20);d.text('PolicyCare',14,18);d.setFontSize(10);d.text('Policy Summary',160,18);
 d.setTextColor(20);var rows=[['Customer',p.name],['Mobile','+91 '+p.mob],['Policy number',p.pno],['Insurance company',p.co],['Insurance type',p.ty]];
 if(p.dc)rows.push(['Discount','Rs. '+(Number(p.dc)||0).toLocaleString('en-IN')]);if(p.vm||p.vn)rows.push(['Vehicle',[p.vt,p.vm,p.vn].filter(Boolean).join(' - ')]);
-rows.push(['Premium','Rs. '+(Number(p.pr)||0).toLocaleString('en-IN')],['Payment received','Rs. '+(Number(p.pay)||0).toLocaleString('en-IN')],['Balance','Rs. '+Math.max(0,(Number(p.pr)||0)-(Number(p.pay)||0)).toLocaleString('en-IN')],['Start date',fd(p.sd)],['Expiry / renewal',fd(p.ed)]);
+rows.push(['Premium','Rs. '+(Number(p.pr)||0).toLocaleString('en-IN')],['Payment received','Rs. '+(Number(p.pay)||0).toLocaleString('en-IN')],['Balance','Rs. '+Math.max(0,(Number(p.pr)||0)-(Number(p.dc)||0)-(Number(p.pay)||0)).toLocaleString('en-IN')],['Start date',fd(p.sd)],['Expiry / renewal',fd(p.ed)]);
 var y=46;d.setFontSize(12);rows.forEach(function(r){d.setTextColor(110);d.text(r[0],16,y);d.setTextColor(20);d.text(String(r[1]),80,y);d.setDrawColor(228);d.line(14,y+3,196,y+3);y+=12});
 d.setFontSize(9);d.setTextColor(130);d.text('Generated on '+new Date().toLocaleDateString('en-IN')+' via PolicyCare',14,285);
 var blob=d.output('blob'),fn='Policy_'+p.pno.replace(/[^\w-]/g,'')+'.pdf';
@@ -891,18 +889,7 @@ return '<div class="mini"><div class="mi-main" onclick="openLead(\''+l.id+'\')">
 '<button class="btn sm wa" onclick="waLead(\''+l.id+'\')">WhatsApp</button><button class="btn sm call" onclick="callL(\''+l.id+'\')">Call</button></div>'}
 function sect(title,arr,fn,viewAll,empty){return '<div class="rcard sec2"><div class="sh2"><h3>'+title+' <span style="color:var(--mut);font-weight:500">('+arr.length+')</span></h3>'+(arr.length>5?'<button class="btn ghost sm" onclick="'+viewAll+'">View all</button>':'')+'</div>'+
 (arr.length?arr.slice(0,5).map(fn).join(''):'<p class="hint" style="margin:8px 0 0">'+empty+'</p>')+'</div>'}
-function renderToday(){var T=todayData(),dn=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-var done=data.filter(function(p){var d=days(p.ed);return d>=-30&&d<=7&&renewedBy(p)}).length;
-var tot=T.week.length+T.lapsed.length+done,pct=tot?Math.round(done/tot*100):100,C=2*Math.PI*40;
-var need=T.week.length+T.dueL.length+T.fu.length;
-var msg=need?'You have <b>'+T.week.length+'</b> renewals this week, <b>'+T.dueL.length+'</b> payments pending and <b>'+T.fu.length+'</b> lead follow-ups.':'Nothing urgent today. Nice work.';
-var ring='<svg width="104" height="104" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><circle cx="48" cy="48" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct/100)).toFixed(1)+'" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">'+pct+'%</text></svg>';
-var h='<div class="hero2"><div><div class="hd">'+greet()+'</div><div class="hs">'+dn+'</div><p class="hm">'+msg+'</p><button class="btn ghost sm hb" onclick="sendSummary()">Send summary to my WhatsApp</button></div>'+
-'<div class="ringbox">'+ring+'<small>Renewals handled<br>'+done+' of '+tot+'</small></div></div>';
-h+='<div class="stats">'+[['Renew this week',T.week.length,"goRen('next')"],['Missed in last 30 days',T.lapsed.length,"goRen('last','pend')"],['Payment pending',T.dueL.length,'goDue()'],['Lead follow-ups',T.fu.length,"goLeads('due')"]].map(function(c){return '<div class="st click" onclick="'+c[2]+'"><b>'+c[1]+'</b><span>'+c[0]+'</span><small>tap to view</small></div>'}).join('')+'</div>';
-h+='<div class="wgrid">'+sect('Renewals due in 7 days',T.week,function(p){return mini(p,'ren')},"goRen('next')",'No renewals in the next 7 days.')+sect('Payment pending',T.dueL,function(p){return mini(p,'pay')},'goDue()','No pending payments.')+sect('Lead follow-ups',T.fu,leadMini,"goLeads('due')",'No leads to follow up today. Add leads in the Leads tab.')+'</div>';
-$('vTod').innerHTML=h;
-var bc=$('bc');if(bc){bc.textContent=need;bc.classList.toggle('hide',!need)}}
+function renderToday(){}
 function sendSummary(){var T=todayData(),L=['*PolicyCare summary* – '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})];
 var sec=function(t,a,f){if(a.length){L.push('','*'+t+' ('+a.length+')*');a.slice(0,10).forEach(function(x){L.push('• '+f(x))});if(a.length>10)L.push('…and '+(a.length-10)+' more')}};
 sec('Renewals due in 7 days',T.week,function(p){return p.name+(p.vn?' ('+p.vn+')':'')+' – '+p.co+' – '+fd(p.ed)});
@@ -1018,11 +1005,12 @@ function renderPol(){var p=data.find(function(x){return x.id===pdId});if(!p){clo
  var cust=sec('Customer',row('Name',esc(p.name))+row('Mobile','+91 '+esc(p.mob))+'<div class="acts" style="margin-top:12px"><button class="btn sm wa" onclick="waTo(\''+p.mob+'\')">WhatsApp</button><button class="btn sm call" onclick="callp(\''+id+'\')">Call</button><button class="btn sm ghost" onclick="openDocs(\''+p.mob+'\')">Documents ('+docs.length+')</button></div>');
  var pol=sec('Policy',row('Company',esc(p.co))+row('Type',esc(p.ty))+row('Policy number',esc(p.pno))+row('Start date',fd(p.sd))+row('Expiry / renewal',fd(p.ed))+row('Status',t[1]));
  var veh=mot?sec('Vehicle',row('Vehicle type',esc(p.vt||'—'))+row('Model',esc(p.vm||'—'))+row('Vehicle number',esc(p.vn||'—'))):'';
- var pay=sec('Premium and payment',row('Amount without GST',p.am?inr(p.am):'—')+row('Premium (with GST)',inr(p.pr))+(p.dc?row('Discount',inr(p.dc)):'')+row('Payout'+(p.pc?' ('+esc(p.pc)+'%)':''),p.po?inr(p.po):'—')+row('Received',inr(p.pay))+
-  '<div class="pdr"><span>Balance</span><b style="color:'+(du?'var(--bad)':'#16a34a')+'">'+(du?'Pending '+inr(du):'Paid in full')+'</b></div>'+(du?'<div class="acts" style="margin-top:12px"><button class="btn sm wa" onclick="waPay(\''+id+'\')">Send payment reminder</button></div>':''));
+ var pay=sec('Premium and payment',row('Premium without GST',p.am?inr(p.am):'—')+row('Premium with GST',inr(p.pr))+row('Discount',p.dc?inr(p.dc):'—')+row('Amount payable',inr(Math.max(0,(+p.pr||0)-(+p.dc||0))))+row('Received',inr(p.pay))+row('Total saving (customer)',p.dc?inr(p.dc):'—')+
+ '<div class="pdr"><span>Balance</span><b style="color:'+(du?'var(--bad)':'#16a34a')+'">'+(du?'Pending '+inr(du):'Paid in full')+'</b></div>'+(du?'<div class="acts" style="margin-top:12px"><button class="btn sm wa" onclick="waPay(\''+id+'\')">Send payment reminder</button></div>':''));
+ var prof=sec('Your profit',row('Payout'+(p.pc?' ('+esc(p.pc)+'%)':''),inr(p.po||0))+row('Less discount given',inr(p.dc||0))+'<div class="pdr"><span><b>Profit after discount</b></span><b style="font-size:20px;color:'+(profitOf(p)<0?'var(--bad)':'#16a34a')+'">'+inr(profitOf(p))+'</b></div>');
  var copy=sec('Policy copy',p.pdfName?row('File',esc(p.pdfName))+'<div class="acts" style="margin-top:12px"><button class="btn sm" onclick="viewCopy(\''+id+'\')">Open PDF</button></div>':'<p class="hint">No PDF attached.</p>');
  var dl=docs.length?docs.map(function(x){return '<div class="pdr"><span>'+esc(x.label)+'</span><b><button class="btn sm ghost" onclick="viewDoc(\''+x.id+'\')">View</button></b></div>'}).join(''):'<p class="hint">No documents for this customer yet.</p>';
- $('pd').innerHTML='<div class="pdwrap">'+top+'<div class="pdgrid">'+cust+pol+veh+pay+copy+sec('Documents',dl)+'</div></div>'}
+ $('pd').innerHTML='<div class="pdwrap">'+top+'<div class="pdgrid">'+cust+pol+veh+pay+prof+copy+sec('Documents',dl)+'</div></div>'}
 /* ===== Read policy PDF and fill the empty fields ===== */
 async function readPdf(f){
  if(!window.pdfjsLib){$('fn').textContent='Selected: '+f.name+' · auto-read needs internet. Please fill manually.';return}
@@ -1095,7 +1083,7 @@ if(src==='vn'){$('ty').value='Motor';vis();if(p.vt)$('vt').value=p.vt;if(!$('vm'
 vnList()}
 /* Auto-calculations, renewals */
 function n2(x){return String(Math.round(x*100)/100)}
-function calcAm(){var a=parseFloat($('am').value),d=parseFloat($('dc').value)||0;if(isNaN(a)){$('dcs').textContent='';return}var g=a*1.18,n=g-d;$('pr').value=n2(n);$('dcs').textContent='Amount + 18% GST ₹'+n2(g)+(d?' − discount ₹'+n2(d):'')+' = premium ₹'+n2(n);calcPo()}
+function calcAm(){var a=parseFloat($('am').value),d=parseFloat($('dc').value)||0;if(isNaN(a)){$('dcs').textContent='';return}var g=a*1.18;$('pr').value=n2(g);var c=parseFloat($('pc').value);var t='Customer pays ₹'+n2(g-d)+(d?' (premium ₹'+n2(g)+' − discount ₹'+n2(d)+')':'');if(!isNaN(c))t+=' · your profit ₹'+n2(a*c/100-d);$('dcs').textContent=t;calcPo()}
 function calcPo(){var a=parseFloat($('am').value),c=parseFloat($('pc').value);if(isNaN(a)||isNaN(c))return;$('po').value=n2(a*c/100)}
 function calcEd(){var v=$('sd').value;if(!v)return;var d=new Date(v+'T00:00:00');$('ed').value=iso(new Date(d.getFullYear()+1,d.getMonth(),d.getDate()-1))}
 function renewedBy(p){var b=bdate(p),best=null;
@@ -1111,7 +1099,7 @@ if(p.ty!=='Motor')$('pno').value=p.pno||'';
 if(p.ed){var d=new Date(p.ed+'T00:00:00');d.setDate(d.getDate()+1);$('sd').value=iso(d);calcEd()}
 vis()}
 /* Monthly report */
-function setView(v){var map={tod:'Tod',pol:'Pol',ren:'Ren',lead:'Lead',rep:'Rep'};
+function setView(v){var map={pol:'Pol',ren:'Ren',lead:'Lead',rep:'Rep'};
 Object.keys(map).forEach(function(k){var on=v===k;$('v'+map[k]).classList.toggle('hide',!on);$('t'+map[k]).classList.toggle('on',on)});
 var f=$('fab');f.textContent=v==='lead'?'＋ New Lead':'＋ New Policy';f.onclick=v==='lead'?function(){openLead()}:function(){openForm()};$('hadd').textContent=v==='lead'?'＋ New lead':'＋ New policy';
 if(v==='tod')renderToday();if(v==='pol')render();if(v==='ren')renderRen();if(v==='lead')renderLeads();
@@ -1135,13 +1123,17 @@ var mx=Math.max.apply(null,keys.map(function(k){return (M[k]||{n:0}).n}).concat(
 $('rm').innerHTML=keys.length?keys.map(function(k){var o=M[k]||{n:0,pr:0};
 return '<div class="mr" onclick="pickMonth(\''+k+'\')"><div>'+new Date(k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</div><div class="mb"><i style="width:'+Math.round(o.n/mx*100)+'%"></i></div><div><b>'+o.n+'</b> '+(o.n===1?'policy':'policies')+'</div><div class="mp">'+inr(o.pr)+'</div></div>'}).join(''):'<small style="color:var(--mut)">No policies in this period.</small>';
 var mxp=Math.max.apply(null,keys.map(function(k){return (M[k]||{po:0}).po}).concat([1]));
-$('rcm').innerHTML=keys.length?keys.map(function(k){var o=M[k]||{po:0};return '<div class="mc"><div>'+new Date(k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})+'</div><div class="mb"><i style="width:'+Math.round(o.po/mxp*100)+'%"></i></div><div>'+inr(o.po)+'</div></div>'}).join(''):'<small style="color:var(--mut)">No data</small>';
+var DC={};L.forEach(function(p){var k=bdate(p).slice(0,7);DC[k]=(DC[k]||0)+(+p.dc||0)});
+var tP=0,tD=0,tC=0;
+var rowsH=keys.map(function(k){var o=M[k]||{n:0,po:0},dcv=DC[k]||0,pf=o.po-dcv;tP+=o.po;tD+=dcv;tC+=o.n;return '<tr><td>'+new Date(k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</td><td class="r">'+o.n+'</td><td class="r">'+inr(o.po)+'</td><td class="r">'+inr(dcv)+'</td><td class="r"><b style="color:'+(pf<0?'var(--bad)':'#16a34a')+'">'+inr(pf)+'</b></td></tr>'}).join('');
+$('rcm').innerHTML=keys.length?'<div class="tw"><table class="dt"><thead><tr><th>Month</th><th class="r">Policies</th><th class="r">Payout income</th><th class="r">Discount given</th><th class="r">Profit after discount</th></tr></thead><tbody>'+rowsH+'</tbody><tfoot><tr><td><b>Total</b></td><td class="r"><b>'+tC+'</b></td><td class="r"><b>'+inr(tP)+'</b></td><td class="r"><b>'+inr(tD)+'</b></td><td class="r"><b style="color:'+(tP-tD<0?'var(--bad)':'#16a34a')+'">'+inr(tP-tD)+'</b></td></tr></tfoot></table></div>':'<small style="color:var(--mut)">No data</small>';
 $('rc').innerHTML=grp(L,'co');$('rtp').innerHTML=grp(L,'ty');
 $('rl').innerHTML=L.length?L.slice(0,200).map(function(p){return '<div class="lr"><span>'+fd(bdate(p))+'</span><span><b>'+esc(p.name)+(p.vn?' · '+esc(p.vn):'')+'</b><small>'+esc(p.co)+' · '+esc(p.ty)+' · '+esc(p.pno)+'</small></span><span>'+inr(p.pr)+'</span></div>'}).join(''):'<small style="color:var(--mut)">No policies booked in this period.</small>'}
 
 /* render */
 var P={show:null,init:0},R={seg:'next',f:'all'},repInit=0;
-function dueAmt(p){return Math.max(0,(+p.pr||0)-(+p.pay||0))}
+function dueAmt(p){return Math.max(0,(+p.pr||0)-(+p.dc||0)-(+p.pay||0))}
+function profitOf(p){return (+p.po||0)-(+p.dc||0)}
 function rng(k){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),f,t;
 if(k==='this'){f=new Date(y,m,1);t=new Date(y,m+1,0)}
 else if(k==='last'){f=new Date(y,m-1,1);t=new Date(y,m,0)}
@@ -1163,7 +1155,7 @@ window.open('https://wa.me/91'+p.mob+'?text='+encodeURIComponent(m),'_blank')}
 function card(p){var d=days(p.ed),rb=renewedBy(p),du=dueAmt(p),need=!rb&&d<=30,id=p.id,t=stTag(p);
 var wf=rb?'waHi':du?'waPay':'wa',wl=rb?'WhatsApp':du?'WhatsApp payment':'WhatsApp renewal';
 return '<div class="pc pcl" onclick="openPol(\''+id+'\')"><div class="row"><div><h3>'+esc(p.name)+(p.vn?' · '+esc(p.vn):'')+'</h3><small>+91 '+esc(p.mob)+' · '+esc(p.co)+' · '+esc(p.ty)+'</small></div><span class="tag '+t[0]+'">'+t[1]+'</span></div>'+
-'<div class="kv"><div><span>Policy no.</span>'+esc(p.pno)+'</div><div><span>Expiry</span>'+fd(p.ed)+'</div><div><span>Premium</span>'+inr(p.pr)+'</div><div><span>Payment</span>'+(du?'<b style="color:var(--bad)">Pending '+inr(du)+'</b>':'<b style="color:#16a34a">Paid</b>')+'</div></div>'+
+'<div class="kv"><div><span>Policy no.</span>'+esc(p.pno)+'</div><div><span>Expiry</span>'+fd(p.ed)+'</div><div><span>Premium</span>'+inr(p.pr)+'</div><div><span>Your profit</span><b style="color:'+(profitOf(p)<0?'var(--bad)':'#16a34a')+'">'+inr(profitOf(p))+'</b></div><div><span>Payment</span>'+(du?'<b style="color:var(--bad)">Pending '+inr(du)+'</b>':'<b style="color:#16a34a">Paid</b>')+'</div></div>'+
 '<div class="acts" onclick="event.stopPropagation()"><button class="btn sm wa" onclick="'+wf+'(\''+id+'\')">'+wl+'</button><button class="btn sm call" onclick="callp(\''+id+'\')">Call</button>'+(need?'<button class="btn sm ghost" onclick="renew(\''+id+'\')">Renew</button>':'')+'</div></div>'}
 function render(){if($('vTod')&&!$('vTod').classList.contains('hide'))setTimeout(renderToday,0);if($('vLead')&&!$('vLead').classList.contains('hide'))setTimeout(renderLeads,0);if($('vRep')&&!$('vRep').classList.contains('hide'))setTimeout(rep,0);if($('vRen')&&!$('vRen').classList.contains('hide'))setTimeout(renderRen,0);
 if(!P.init){P.init=1;$('psel').value='this';perDates('p','this')}
